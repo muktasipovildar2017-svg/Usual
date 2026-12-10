@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>FELIX RUSSIA</title>
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif;user-select:none;-webkit-user-select:none}
+    html,body{width:100%;height:100%;overflow:hidden;background:#0d0f14;color:#fff}
+    .ov{position:fixed;inset:0;background:#0d0f14;z-index:99;display:flex;align-items:center;justify-content:center;padding:16px;text-align:center}
+    .box{background:#161a23;border:1px solid #ff2a4b;border-radius:16px;padding:20px;width:100%;max-width:380px}
+    .inp{width:100%;background:#1e2430;border:1px solid #444;color:#fff;padding:12px;border-radius:10px;margin:12px 0;text-align:center;font-weight:700;user-select:text;-webkit-user-select:text}
+    .srv{background:#1e2430;border:1px solid #ff2a4b;border-radius:10px;padding:10px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center;transition:border-color .2s}
+    .srv.on{border-color:#00e676}
+    .srv-st{font-size:11px;font-weight:700;margin-top:2px;color:#ff5252;text-align:left}
+    .srv.on .srv-st{color:#00e676}
+    .db-card{background:#12161f;border:1px solid #2d3748;border-radius:10px;padding:12px;margin:12px 0;text-align:left;font-size:12px;line-height:1.5;color:#cbd5e1}
+    .db-card b{color:#fff}
+    .btn{width:100%;padding:12px;border:none;border-radius:10px;font-weight:900;color:#fff;background:#ff2a4b;cursor:pointer;font-size:14px;margin-top:8px}
+    .btn:active{transform:scale(.98)}
+    .btn-g{background:#00c853}
+    .btn-y{background:#ffb800;color:#111}
+    .btn-b{background:#2979ff}
+    .btn-d{background:#262d3d;border:1px solid #4a5568}
+    .bar{width:100%;height:12px;background:#000;border-radius:10px;overflow:hidden;margin:12px 0}
+    .fill{height:100%;width:0%;background:#ff2a4b;transition:width .08s}
+    .dl-meta{display:flex;justify-content:space-between;font-size:12px;color:#cfd6e4;margin-bottom:6px}
+    .dl-file{font-size:11px;color:#8b95a5;margin-top:6px}
+    #game{position:fixed;inset:0;display:none}
+    #gl{width:100%;height:100%;display:block}
+    .radar-wrap{position:fixed;top:12px;left:14px;width:96px;height:96px;z-index:10}
+    .radar{width:96px;height:96px;border-radius:50%;background:radial-gradient(circle,#26303d 0%,#141920 75%);border:3px solid #cfd8dc;position:relative;overflow:hidden}
+    .radar-h{position:absolute;top:42px;left:0;right:0;height:12px;background:#455a64}
+    .radar-v{position:absolute;left:42px;top:0;bottom:0;width:12px;background:#455a64}
+    .radar-p{position:absolute;top:50%;left:50%;width:0;height:0;border-left:5px solid transparent;border-right:5px solid transparent;border-bottom:11px solid #ffeb3b;transform:translate(-50%,-50%)}
+    .hp-arc{position:absolute;inset:-4px;border-radius:50%;border:3px solid transparent;border-left-color:#ff3d00;border-bottom-color:#ff3d00;pointer-events:none}
+    .fist-mini{position:absolute;right:-6px;bottom:4px;width:30px;height:30px;border-radius:50%;background:rgba(20,25,32,.85);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+    .chat-box{position:fixed;top:10px;left:128px;width:min(360px,46vw);font-size:11px;line-height:1.35;text-shadow:1px 1px 2px #000;z-index:15}
+    .chat-lines{max-height:110px;overflow-y:auto;cursor:pointer}
+    .chat-line{border-left:2px solid #90a4ae;padding-left:6px;margin-bottom:2px;color:#eceff1}
+    .chat-inp{display:none;margin-top:4px;gap:4px}
+    .chat-inp.open{display:flex}
+    .chat-inp input{flex:1;background:rgba(0,0,0,.75);border:1px solid #666;color:#fff;padding:4px 8px;border-radius:6px;font-size:11px;user-select:text;-webkit-user-select:text}
+    .chat-inp button{background:#ff2a4b;border:none;color:#fff;padding:4px 10px;border-radius:6px;font-weight:700;font-size:11px}
+    .top-right{position:fixed;top:10px;right:14px;text-align:right;z-index:10}
+    .icons{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+    .ic{width:30px;height:30px;border-radius:7px;background:rgba(20,25,35,.75);border:1px solid rgba(255,255,255,.35);display:flex;align-items:center;justify-content:center;font-size:14px;cursor:pointer}
+    .money{font-size:16px;font-weight:900;font-style:italic;text-shadow:1px 1px 3px #000}
+    .mic{position:fixed;top:135px;left:18px;width:36px;height:36px;border-radius:50%;background:rgba(20,25,35,.7);border:1.5px solid #fff;display:flex;align-items:center;justify-content:center;font-size:16px;z-index:10}
+    .rep{position:fixed;bottom:56px;left:16px;font-size:13px;font-weight:800;text-shadow:1px 1px 2px #000;z-index:10}
+    .wm{position:fixed;bottom:8px;left:12px;font-size:11px;font-weight:700;text-shadow:1px 1px 2px #000;line-height:1.2;z-index:10}
+    .wm b{color:#ff2a4b;font-size:12px}
+    .dt{position:fixed;bottom:8px;right:12px;font-size:11px;font-weight:700;text-shadow:1px 1px 2px #000;z-index:10}
+    .joy{position:fixed;bottom:24px;left:85px;width:104px;height:104px;border-radius:50%;background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.35);touch-action:none;z-index:10}
+    .stick{position:absolute;top:50%;left:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;background:rgba(255,255,255,.45);border:2px solid #fff;pointer-events:none}
+    .act{position:fixed;border-radius:50%;background:rgba(20,25,35,.55);border:1.5px solid rgba(255,255,255,.75);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:10}
+    #btnPunch{right:195px;bottom:105px;width:62px;height:62px;font-size:26px}
+    #btnEnter{right:110px;bottom:78px;width:48px;height:48px;font-size:20px}
+    #btnCar{right:42px;bottom:85px;width:48px;height:48px;font-size:20px}
+    #btnJump{right:26px;bottom:22px;width:58px;height:58px;font-size:24px}
+    .toast{position:fixed;top:56px;left:50%;transform:translateX(-50%);background:rgba(15,18,25,.9);border:1px solid #ffb800;padding:6px 14px;border-radius:8px;font-size:12px;display:none;z-index:200}
+  </style>
+</head>
+<body>
+  <div id="s1" class="ov">
+    <div class="box">
+      <h2>FELIX <span style="color:#ff2a4b">RUSSIA</span></h2>
+      <input id="nick" class="inp" value="Vlad_Gromov" maxlength="20">
+      <div id="srvCard" class="srv">
+        <div>
+          <div style="text-align:left"><b>Сервер FELIX</b></div>
+          <div id="srvSt" class="srv-st">Статус: ВЫКЛЮЧЕН (0/1000)</div>
+        </div>
+        <span style="color:#ffb800;font-size:12px">X2 • 2 ГБ</span>
+      </div>
+      <button class="btn btn-g" type="button" onclick="goLoad()">ИГРАТЬ</button>
+      <button class="btn btn-d" type="button" onclick="openDb()">🗄️ БАЗА ДАННЫХ</button>
+    </div>
+  </div>
+
+  <div id="sDb" class="ov" style="display:none">
+    <div class="box">
+      <h3>🗄️ База данных FELIX</h3>
+      <div class="db-card">
+        <div>Сервер: <b>FELIX #1</b></div>
+        <div>База: <b>felix_db_main (MySQL)</b></div>
+        <div>Таблицы: <b>accounts, vehicles, admins</b></div>
+        <div>Состояние: <b id="dbSrvState" style="color:#ff5252">ВЫКЛЮЧЕН</b></div>
+      </div>
+      <button id="btnSrv" class="btn btn-b" type="button" onclick="toggleServer()">ВКЛЮЧИТЬ СЕРВЕР</button>
+      <button class="btn btn-d" type="button" onclick="backToMenu()">ВЕРНУТЬСЯ ОБРАТНО</button>
+    </div>
+  </div>
+
+  <div id="s2" class="ov" style="display:none">
+    <div class="box">
+      <h3>Загрузка файлов игры...</h3>
+      <div class="bar"><div id="fill" class="fill"></div></div>
+      <div class="dl-meta"><span id="dlSize">0.00 / 2.00 ГБ</span><span id="pct">0%</span></div>
+      <div id="dlFile" class="dl-file">Подготовка кэша (2 ГБ)...</div>
+      <button class="btn btn-d" type="button" onclick="backToMenu()">ВЕРНУТЬСЯ ОБРАТНО</button>
+    </div>
+  </div>
+
+  <div id="sErr" class="ov" style="display:none">
+    <div class="box">
+      <h3 style="color:#ff3d00;margin-bottom:8px">⚠️ Сервер не отвечает</h3>
+      <p style="margin:10px 0 14px;font-size:13px;color:#ccc">Не удалось подключиться к <b>Сервер FELIX</b>. Откройте <b>База данных</b> и включите сервер!</p>
+      <button class="btn btn-d" type="button" onclick="backToMenu()">ВЕРНУТЬСЯ ОБРАТНО</button>
+    </div>
+  </div>
+
+  <div id="s3" class="ov" style="display:none">
+    <div class="box">
+      <h3 id="wTxt">Добро пожаловать!</h3>
+      <p style="margin:10px 0 14px;font-size:13px;color:#ccc">Файлы игры (2 ГБ) загружены. Подключение к Сервер FELIX выполнено.</p>
+      <button class="btn btn-y" type="button" onclick="goPlay()">ВОЙТИ В ИГРУ</button>
+      <button class="btn btn-d" type="button" onclick="backToMenu()">ВЕРНУТЬСЯ ОБРАТНО</button>
+    </div>
+  </div>
